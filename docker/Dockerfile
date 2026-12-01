@@ -2,18 +2,18 @@
 # A digest or lock verifies identity, not future availability. Restore missing
 # inputs from verified archives; audit new revisions rather than changing a hash.
 FROM rust:1.88-bookworm@sha256:af306cfa71d987911a781c37b59d7d67d934f49684058f96cf72079c3626bfe0 AS builder
-ENV SOURCE_DATE_EPOCH=1795045135
+ENV SOURCE_DATE_EPOCH=1795975653
 WORKDIR /build
 # The tag is a locator; the commit, tree and Cargo.lock are the identity.
 # Cargo checks crate checksums. A vanished crate requires an identical verified
 # copy or a new reviewed dependency set; do not regenerate the upstream lock.
 RUN set -eu; \
-    git -c http.version=HTTP/1.1 clone --depth 1 --branch v2.6.0 \
+    git -c http.version=HTTP/1.1 clone --depth 1 --branch v2.7.0 \
         https://github.com/FelixKrueger/TrimGalore.git src; \
     cd src; \
-    test "$(git rev-parse HEAD)" = a77e64314df813072fd2e8306c5fc5d8837f7ab4; \
-    test "$(git rev-parse 'HEAD^{tree}')" = ba8301e5a11b7d9f17695127c4038164f1fad53b; \
-    echo 'dc4202a07a2f9070037ec87518b95f9233abe0950d3dffe39781395c3c2645c1  Cargo.lock' | sha256sum -c -; \
+    test "$(git rev-parse HEAD)" = 76c0da7e2ee2c01cf8d0b05f2f84acd821fa96ce; \
+    test "$(git rev-parse 'HEAD^{tree}')" = 306c78d7df8bcb817f3b6ea53b01628526f5277f; \
+    echo '60f327c68450ffa361e47a28cc8df76ddb2921637f164db23190d86e5196a759  Cargo.lock' | sha256sum -c -; \
     cargo build --release --locked; \
     prefix=/opt/trimgalore; \
     install -d -m 0755 "$prefix/bin" "$prefix/share/doc" "$prefix/share/licenses"; \

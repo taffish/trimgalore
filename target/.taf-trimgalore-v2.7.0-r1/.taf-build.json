@@ -1,0 +1,6 @@
+{
+  "artifact": "taf-trimgalore-v2.7.0-r1",
+  "schema": "taffish.build/v1",
+  "source_sha256": "99e4965cc1a34cc539771b19e73e5a880113c5a54a68d0372840a76745da5820",
+  "wrapper_sha256": "baf65ef23e9fd0bf4732aa108ae0631f91fea5638cabc895a326615066a394f1"
+}

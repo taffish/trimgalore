@@ -42,8 +42,8 @@ case "$mode" in
         step=version
         trim_galore --version >run.log 2>&1
         # Validate identity, not architecture spelling, build time or banner size.
-        awk '/^trim_galore / { versions++; if ($0 != "trim_galore 2.6.0") bad=1 }
-          /^[0-9a-f]+[[:space:]]/ { commits++; if ($1 != "a77e643") bad=1 }
+        awk '/^trim_galore / { versions++; if ($0 != "trim_galore 2.7.0") bad=1 }
+          /^[0-9a-f]+[[:space:]]/ { commits++; if ($1 != "76c0da7") bad=1 }
           END { exit(bad || versions != 1 || commits != 1) }' run.log
         ;;
     help)
