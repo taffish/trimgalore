@@ -1,14 +1,37 @@
-# Trim Galore for TAFFISH
+# Trim Galore
 
-Trim adapters and low-quality ends from reads, keep paired files synchronized, or generate an offline quality report. This tool packages unmodified [Trim Galore v2.7.0](https://github.com/FelixKrueger/TrimGalore/releases/tag/v2.7.0), the Rust implementation by Felix Krueger.
+Trim Galore removes adapters and low-quality ends from sequencing reads and can generate offline quality reports.
 
-| Package | Installed command | Image | Upstream identity |
-| --- | --- | --- | --- |
-| `trimgalore` · tool · `2.7.0-r1` | `taf-trimgalore` | `ghcr.io/taffish/trimgalore:2.7.0-r1` | `trim_galore 2.7.0` · `76c0da7` |
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
 
-After this version appears in the Hub Index, run `taf update` and `taf install trimgalore 2.7.0-r1`. Use `taf-trimgalore-v2.7.0-r1` to select the exact version, or `taf-trimgalore` for the installed alias.
+**TAFFISH Tool** · `trimgalore` · `2.7.0-r1` · [Upstream](https://www.trimgalore.com/) · [TAFFISH Hub](https://taffish.github.io/en/apps/trimgalore/2.7.0-r1/)
 
-## Run a sample
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
+
+## Installation
+
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`, `linux/arm64`.
+
+```sh
+taf update
+taf install trimgalore 2.7.0-r1
+```
+
+## Quick Start
+
+Use `reads.fq.gz` and a fresh writable `qc/` location.
+
+```sh
+taf-trimgalore-v2.7.0-r1 trim_galore --fastqc -o qc reads.fq.gz
+```
+
+Inspect the trimmed reads and FastQC report under `qc/`.
+
+## Usage
+
+### Run a sample
 
 Start in a writable project directory. Give each run a new output directory.
 
@@ -28,7 +51,7 @@ The unmodified HTML contains UTF-8 text but no character-encoding declaration. D
 taf-trimgalore trim_galore -o '"QC results"' '"reads with spaces.fq"'
 ```
 
-## Choose the right mode
+### Choose the right mode
 
 | Task | Upstream options | Result or constraint |
 | --- | --- | --- |
@@ -47,13 +70,46 @@ In 2.7.0, FastQC follows the trimming thread budget: one thread at `--cores 1`, 
 
 Do not reuse an output directory to preserve prior results: planned name collisions *within a run* are refused, but a successful new run can replace an earlier run's files. Use distinct input basenames when several reports go into a single directory. Malformed or misdeclared input can fail before output; check stderr before retrying. The upstream [usage guide](https://www.trimgalore.com/) covers additional modes, including poly-A/G trimming, specialty preprocessing and inline demultiplexing.
 
-## Backends and resources
+### TAFFISH help
+
+```sh
+taf-trimgalore-v2.7.0-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/trimgalore/2.7.0-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+Inputs can be four-line FASTQ or unaligned BAM. For FASTQ output, single reads use `*_trimmed.fq[.gz]` and paired reads use `*_val_1.fq[.gz]` and `*_val_2.fq[.gz]`. Text and JSON reports record settings and read counts.
+
+## Technical Details
+
+Release: [v2.7.0-r1](https://github.com/taffish/trimgalore/tree/v2.7.0-r1) · [Package manifest](https://github.com/taffish/trimgalore/blob/d5d9dfcf4244e6f881bd5b5a3e6ad67e6244cda2/taffish.toml) · Image: `ghcr.io/taffish/trimgalore:2.7.0-r1`
+
+<details>
+<summary>Package overview</summary>
+
+Trim adapters and low-quality ends from reads, keep paired files synchronized, or generate an offline quality report. This tool packages unmodified [Trim Galore v2.7.0](https://github.com/FelixKrueger/TrimGalore/releases/tag/v2.7.0), the Rust implementation by Felix Krueger.
+
+| Package | Installed command | Image | Upstream identity |
+| --- | --- | --- | --- |
+| `trimgalore` · tool · `2.7.0-r1` | `taf-trimgalore` | `ghcr.io/taffish/trimgalore:2.7.0-r1` | `trim_galore 2.7.0` · `76c0da7` |
+
+Run `taf update` and `taf install trimgalore 2.7.0-r1`. Use `taf-trimgalore-v2.7.0-r1` to select the exact version, or `taf-trimgalore` for the installed alias.
+
+</details>
+
+<details>
+<summary>Backends and resources</summary>
 
 Docker, Podman and Linux Apptainer use the same CLI and write results into the bound working directory. Native image targets: Linux amd64 and arm64. For example, prefix the report command above with `TAFFISH_CONTAINER_BACKEND=docker`, `TAFFISH_CONTAINER_BACKEND=podman` or `TAFFISH_CONTAINER_BACKEND=apptainer`. No exposed ports, display, GPU or background service are involved. The installation in the image is read-only; keep input readable, output writable and enough temporary space on the host.
 
 **No database or model installation is needed.** Adapter presets, the FastQC 1.1.1 engine's configuration lists, report assets and fonts are embedded with the software. Adapter detection operates on the reads, not on a remote catalog. A custom FASTA (`-a file:adapters.fa`) or barcode list is project input, not a managed reference release: put a readable copy in the project directory. Use and share third-party inputs under their own terms. The app does not fetch missing files or need an administrator to initialize a cache.
 
-## Packaging and limits
+</details>
+
+<details>
+<summary>Packaging and limits</summary>
 
 The build verifies [commit 76c0da7](https://github.com/FelixKrueger/TrimGalore/commit/76c0da7e2ee2c01cf8d0b05f2f84acd821fa96ce), its tree and the upstream Cargo.lock before compiling without algorithm changes. The final Debian 12 slim image contains the binary, runtime libraries, bash, gzip, unzip, source identity, lockfile and notices; the compiler and Cargo cache stay in the builder. The bundled Rust engine renders charts locally using embedded Liberation Sans. It produces Java FastQC 0.13.0-compatible output; a standalone Java FastQC, cutadapt, samtools, MultiQC and a desktop viewer are not part of the image. MultiQC is a separate downstream consumer.
 
@@ -63,6 +119,16 @@ Compiler and Cargo build inputs stay out of the runtime image. The native candid
 
 To test a source checkout without installing an alias, use `taf run -b docker -- trim_galore --fastqc -o qc reads.fq` from the checkout. `taf build` creates a local versioned wrapper under `target/`; the installed command shown above is the normal user entry point. The HTML is an output file, not a service: it remains readable after any of these commands exits.
 
-## License and citation
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: GPL-3.0-only.
 
 TAFFISH packaging: [Apache-2.0](LICENSE). Trim Galore is GPL-3.0-only; bundled FastQC, fonts, Rust dependencies and OS packages retain their respective licenses. See `/opt/trimgalore/share/licenses`, `/opt/trimgalore/share/doc/CITATION.cff` and Debian copyright notices. Cite Felix Krueger, *Trim Galore*, [concept DOI 10.5281/zenodo.5127898](https://doi.org/10.5281/zenodo.5127898), and record version 2.7.0.
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
