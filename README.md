@@ -8,6 +8,10 @@ Trim Galore removes adapters and low-quality ends from sequencing reads and can 
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+**Trim Galore 2.7.0** provides `trim_galore` for adapter and quality trimming of FASTQ or unaligned BAM reads. The built-in FastQC 1.1.1 engine generates offline reports. The `--clump_only` mode reorders FASTQ records without trimming.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
