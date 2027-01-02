@@ -2,9 +2,14 @@
 
 Trim Galore removes adapters and low-quality ends from sequencing reads and can generate offline quality reports.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+Trim Galore is developed by the [Trim Galore project](https://www.trimgalore.com/). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `trimgalore` · `2.7.0-r1` · [Upstream](https://www.trimgalore.com/) · [TAFFISH Hub](https://taffish.github.io/en/apps/trimgalore/2.7.0-r1/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `trimgalore` · `2.7.0-r1`
+
+📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/trimgalore/2.7.0-r1/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/trimgalore) and [GHCR](https://github.com/taffish/trimgalore/pkgs/container/trimgalore).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
